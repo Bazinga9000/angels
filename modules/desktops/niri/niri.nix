@@ -9,6 +9,7 @@
 
     noctalia.url = "github:noctalia-dev/noctalia";
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
+    luciole.url = "github:noctalia-dev/luciole";
   };
 
   # Add binary cache for niri
@@ -38,6 +39,7 @@
         imports = [
           inputs.niri-flake.nixosModules.niri
           inputs.noctalia-greeter.nixosModules.default
+          inputs.luciole.nixosModules.default
         ];
 
         networking.networkmanager.enable = true;
@@ -48,6 +50,7 @@
 
         programs.noctalia-greeter.enable = true;
         programs.niri.enable = true;
+        programs.luciole.enable = true;
 
         # Wayland Environment Fixes
         environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Electron
@@ -58,19 +61,9 @@
         services.gnome.gnome-online-accounts.enable = true;
         services.gnome.gnome-keyring.enable = true;
 
-        # Hook up nautilus python extensions for ghostty
-        environment.pathsToLink = [
-          "/share/nautilus-python/extensions"
-        ];
-        environment.sessionVariables.NAUTILUS_4_EXTENSION_DIR = "${pkgs.nautilus-python}/lib/nautilus/extensions-4";
-
         environment.systemPackages = with pkgs; [
           # Enable XWayland support
           xwayland-satellite
-
-          # Enable nautilus for file management
-          nautilus
-          nautilus-python
 
           # Enable gnome-calendar
           gnome-calendar
@@ -95,6 +88,29 @@
           };
         };
 
+        # Enable luciole as file picker
+        xdg.portal = {
+          enable = true;
+          extraPortals = [
+              inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+              pkgs.xdg-desktop-portal-gtk
+          ];
+          config = {
+            common = {
+              default = [ "gtk" ];
+              "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+            };
+
+            # Override niri's niri-portals.conf with its defaults + luciole
+            niri = {
+              default = [ "gnome" "gtk" ];
+              "org.freedesktop.impl.portal.Access" = [ "gtk" ];
+              "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
+              "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+              "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+            };
+          };
+        };
       };
 
     homeManager =
