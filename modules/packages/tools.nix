@@ -15,7 +15,7 @@
           popsicle # USB Flasher
 
           # Libreoffice and Spell Check
-          libreoffice-qt-fresh
+          libreoffice-qt
           hunspell
           hunspellDicts.en_US
         ];
