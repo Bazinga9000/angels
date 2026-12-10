@@ -47,6 +47,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "nixpkgs/nixos-unstable";
+    nixpkgs-patch-discord-phoenix = {
+      url = "https://github.com/NixOS/nixpkgs/pull/599792.diff";
+      flake = false;
+    };
     nixpkgs-patch-hytale = {
       url = "https://github.com/NixOS/nixpkgs/pull/479368.diff";
       flake = false;

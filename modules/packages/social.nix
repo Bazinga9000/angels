@@ -9,6 +9,7 @@
       {
         home.packages = with pkgs; [
           element-desktop
+          discord-phoenix
         ];
 
         programs.vesktop.enable = true;

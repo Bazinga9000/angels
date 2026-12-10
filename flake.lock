@@ -779,6 +779,18 @@
         "type": "github"
       }
     },
+    "nixpkgs-patch-discord-phoenix": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-KwH5lNiZt3IX3d52wX7lj+A7FDPrk6KaAR3Ohn/vR70=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/599792.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/599792.diff"
+      }
+    },
     "nixpkgs-patch-hytale": {
       "flake": false,
       "locked": {
@@ -978,6 +990,7 @@
         "nix-index-database": "nix-index-database_2",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixpkgs": "nixpkgs_3",
+        "nixpkgs-patch-discord-phoenix": "nixpkgs-patch-discord-phoenix",
         "nixpkgs-patch-hytale": "nixpkgs-patch-hytale",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "noctalia": "noctalia",
