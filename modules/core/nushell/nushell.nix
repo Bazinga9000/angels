@@ -22,6 +22,7 @@
           shellAliases = {
             angels = "just --justfile=$'/home/(whoami)/angels/justfile'";
           };
+          loadSessionVariables = true;
 
           extraConfig = ''
             source nix-your-shell.nu
