@@ -40,7 +40,7 @@
               magicseteditor-all # MSE incl. non-Magic Templates
               mvlo-modloader # Mario VS. Luigi Online Mod-Loader
               nsmb-mariovsluigi # NSMB Mario VS. Luigi reimplementation
-              pvzge # PvZ2 Gardendless
+              # pvzge # PvZ2 Gardendless - upstream repo is inaccessible: https://github.com/Gzh0821/pvzg_site/issues/515
               olympus # Celeste Mod Manager
               sm64coopdx # Mario 64 Port
               xivlauncher # Final Fantasy XIV
