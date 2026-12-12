@@ -27,6 +27,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hyprism = {
+      url = "github:hyprismteam/Hyprism?dir=Packaging/linux/flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     hytale-launcher = {
       url = "github:TNAZEP/HytaleLauncherFlake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -48,11 +52,7 @@
     };
     nixpkgs.url = "nixpkgs/nixos-unstable";
     nixpkgs-patch-discord-phoenix = {
-      url = "https://github.com/NixOS/nixpkgs/pull/599792.diff";
-      flake = false;
-    };
-    nixpkgs-patch-hytale = {
-      url = "https://github.com/NixOS/nixpkgs/pull/479368.diff";
+      url = "https://github.com/NixOS/nixpkgs/pull/600743.diff";
       flake = false;
     };
     nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
