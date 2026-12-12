@@ -10,6 +10,11 @@
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
+  flake-file.inputs.hyprism = {
+    url = "github:hyprismteam/Hyprism?dir=Packaging/linux/flake";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   flake.aspects =
     { aspects, ... }:
     {
@@ -35,7 +40,7 @@
               cockatrice # MTG Client
               deadlock-mod-manager # Deadlock Mod Manager
               godot # Godot Game Engine
-              hytale-launcher # Hytale
+              inputs.hyprism.packages.x86_64-linux.hyprism # Hytale
               jugglinglab # Juggling Lab
               magicseteditor-all # MSE incl. non-Magic Templates
               mvlo-modloader # Mario VS. Luigi Online Mod-Loader
