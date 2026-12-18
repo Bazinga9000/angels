@@ -17,7 +17,15 @@
           inputs.agenix.nixosModules.default
         ];
 
-        environment.systemPackages = [ inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+        age.identityPaths = [
+          "/var/lib/agenix/age.key"
+          "/etc/ssh/ssh_host_ed25519_key"
+        ];
+
+        environment.systemPackages = [
+          pkgs.age
+          inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+        ];
       };
   };
 }
