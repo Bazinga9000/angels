@@ -804,7 +804,7 @@
     "nixpkgs-patch-discord-phoenix": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-DNDdsdHFXO5mO+jZ2tzjhd+bg+iLoTQmCUAwre/H6h4=",
+        "narHash": "sha256-KDaMPSL4Ekx+Yuo22kUOw2egC/jwAL29Rm0pduPN7ak=",
         "type": "file",
         "url": "https://github.com/NixOS/nixpkgs/pull/600743.diff"
       },
@@ -1262,11 +1262,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797534554,
-        "narHash": "sha256-7d2zy0lmWXUY46kiKg8+f7mPiSj+ZvNB35y9EUdypEI=",
+        "lastModified": 1797628600,
+        "narHash": "sha256-kJMTpf0v3fmijn4lTiY7kZ1b2UJfWGigm7sjG4puSm0=",
         "owner": "Bazinga9000",
         "repo": "weed-lang",
-        "rev": "b6c4c0f31fe2b538ba4c56e278d10a18a5f91d08",
+        "rev": "0c2c19c8cc130828505e1e1936e72bc7b092ea46",
         "type": "github"
       },
       "original": {
