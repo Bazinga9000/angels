@@ -19,8 +19,9 @@
 
         age.identityPaths = [
           "/var/lib/agenix/age.key"
-          "/etc/ssh/ssh_host_ed25519_key"
         ];
+
+        environment.sessionVariables.AGE_PQC_REQUIRED = "YES";
 
         environment.systemPackages = [
           pkgs.age
