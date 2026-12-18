@@ -11,6 +11,6 @@ let
   };
 in
 {
-  "tailscale_auth.age" = allKeyArmoredSecret;
-  "shds_bot_token.age" = allKeyArmoredSecret;
+  "secrets/tailscale_auth.age" = allKeyArmoredSecret;
+  "secrets/shds_bot_token.age" = allKeyArmoredSecret;
 }
